@@ -1,25 +1,27 @@
 :root {
-    --primary-color: #3815a2;
-    --primary-hover: #4d2daed3;
-    --secondary-color: #f3f4f6;
-    --text-dark: #1f2937;
-    --text-muted: #6b7280;
-    --border-color: #e5e7eb;
-    --bg-light: #f9fafb;
-    --card-bg: #ffffff;
+    --primary-color: #5B21B6;      /* темнее и глубже */
+    --primary-hover: #4C1D95;      /* ещё темнее для hover */
+    --primary-light: #8B5CF6;      
+    --secondary-color: #F3F4F6;
+    --text-dark: #1F2937;
+    --text-muted: #6B7280;
+    --border-color: #E5E7EB;
+    --bg-light: #F9FAFB;
+    --card-bg: #FFFFFF;
     --body-bg: var(--bg-light);
 }
 
 [data-bs-theme="dark"] {
-    --primary-color: #a78bfa;
-    --primary-hover: #c4b5fdd3;
-    --secondary-color: #1f2937;
-    --text-dark: #f1f5f9;
-    --text-muted: #94a3b8;
+    --primary-color: #8B5CF6;      
+    --primary-hover: #7C3AED;
+    --primary-light: #C4B5FD;
+    --secondary-color: #1F2937;
+    --text-dark: #F1F5F9;
+    --text-muted: #94A3B8;
     --border-color: #334155;
-    --bg-light: #0f172a;
-    --card-bg: #1e293b;
-    --body-bg: #0b1027;
+    --bg-light: #0F172A;
+    --card-bg: #1E293B;
+    --body-bg: #0B1027;
 }
 
 * {
@@ -55,9 +57,9 @@ body {
 }
 
 .btn-custom:hover {
-    color: var(--primary-color);
-    background-color: var(--secondary-color);
-    border-color: var(--primary-color);
+    background-color: var(--primary-hover);
+    color: #ffffff;
+    border-color: var(--primary-hover);
 }
 
 .btn-custom:active {
@@ -188,11 +190,11 @@ body {
 
 .profile-cover {
     height: 80px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #4C1D95, #5B21B6, #7C3AED);
 }
 
 [data-bs-theme="dark"] .profile-cover {
-    background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
+    background: linear-gradient(135deg, #5B21B6, #7C3AED, #A78BFA);
 }
 
 .profile-info {
@@ -768,3 +770,4 @@ button.menu-item {
 }
 
 /* END TOAST ALERT */
+
