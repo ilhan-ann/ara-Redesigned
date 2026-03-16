@@ -10,13 +10,13 @@ class HomeController extends Controller
 {
 
     public function index()
-    {
-        if (Auth::check()) {
-            return to_route('posts.index');
-        } else {
-            return view('welcome');
-        }
+{
+    if (Auth::check()) {
+        return to_route('posts.index');
+    } else {
+        return view('welcome');
     }
+}
     public function locale($locale)
     {
         $locale = in_array($locale, ['tm', 'ru']) ? $locale : 'en';

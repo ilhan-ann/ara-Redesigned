@@ -5,6 +5,8 @@ use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\LoginController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\CommentController;
+use App\Http\Controllers\Admin\AdvertisementController;
 
 Route::prefix('admin')
     ->name('admin.')
@@ -39,6 +41,24 @@ Route::prefix('admin')
                     ->group(function () {
                         Route::get('', 'index')->name('index');
                         Route::delete('/{postId}', 'destroy')->name('destroy');
+                    });
+
+                Route::controller(CommentController::class)
+                    ->prefix('comments')
+                    ->name('comments.')
+                    ->group(function () {
+                        Route::get('', 'index')->name('index');
+                        Route::delete('/{commentId}', 'destroy')->name('destroy');
+                    });
+
+                Route::controller(AdvertisementController::class)
+                    ->prefix('advertisements')
+                    ->name('advertisements.')
+                    ->group(function () {
+                        Route::get('', 'index')->name('index');
+                        Route::post('', 'store')->name('store');
+                        Route::post('/{id}/toggle', 'toggle')->name('toggle');
+                        Route::delete('/{id}', 'destroy')->name('destroy');
                     });
             });
     });

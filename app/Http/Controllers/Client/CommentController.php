@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Client;
 
 use App\Models\Post;
 use App\Models\Comment;
+use App\Helpers\NotificationHelper;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -26,6 +27,8 @@ class CommentController extends Controller
             'parent_id' => $request->commentId ? $request->commentId : null,
             'comment' => $request->text
         ]);
+
+        NotificationHelper::send($post->user_id, $userId, 'comment', $post);
 
         return redirect()->back()->with([
             "success" => trans('app.commentAdded')

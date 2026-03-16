@@ -26,8 +26,6 @@
             .sidebar, .right-sidebar {
                 display: none;
             }
-
-            /* Отступ снизу чтобы таббар не перекрывал контент */
             body {
                 padding-bottom: 70px;
             }
@@ -37,8 +35,6 @@
             box-shadow: 0 2px 6px rgba(0,0,0,0.05);
             background-color: var(--card-bg);
         }
-
-        /* ── MOBILE TAB BAR ── */
         .mobile-tabbar {
             display: none;
         }
@@ -113,6 +109,22 @@
             background: rgba(239, 68, 68, 0.08) !important;
             color: #ef4444 !important;
         }
+        ::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
     </style>
 </head>
 <body>
@@ -134,8 +146,6 @@
             </div>
         </div>
     </div>
-
-    {{-- MOBILE TAB BAR — вне .sidebar чтобы не скрывался! --}}
     <nav class="mobile-tabbar">
         <a href="{{ route('posts.index') }}"
            class="tab-item {{ request()->routeIs('posts.index') ? 'tab-active' : '' }}">
@@ -144,16 +154,21 @@
         </a>
 
         <a href="{{ route('users.index') }}"
-           class="tab-item {{ request()->routeIs('users.index') ? 'tab-active' : '' }}">
-            <i class="bi bi-people"></i>
-            <span>{{ __('app.users') }}</span>
-        </a>
+   class="tab-item {{ request()->routeIs('users.index') ? 'tab-active' : '' }}">
+    <i class="bi bi-search"></i>
+    <span>{{ __('app.search') ?? 'Search' }}</span>
+</a>
 
         <a href="{{ route('profile.show') }}"
            class="tab-item {{ request()->routeIs('profile.show') ? 'tab-active' : '' }}">
             <i class="bi bi-person"></i>
             <span>{{ __('app.myProfile') }}</span>
         </a>
+        <a href="{{ route('groups.index') }}"
+   class="tab-item {{ request()->routeIs('groups.*') ? 'tab-active' : '' }}">
+    <i class="bi bi-people"></i>
+    <span>{{ __('app.groups') }}</span>
+</a>
 
         <a href="{{ route('settings') }}"
            class="tab-item {{ request()->routeIs('settings') ? 'tab-active' : '' }}">

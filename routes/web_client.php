@@ -12,6 +12,8 @@ use App\Http\Controllers\Client\FollowController;
 use App\Http\Controllers\Client\ProfileController;
 use App\Http\Controllers\Client\RegisterController;
 use App\Http\Controllers\Client\SettingsController;
+use App\Http\Controllers\Client\GroupController;
+use App\Http\Controllers\Client\NotificationController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -65,13 +67,31 @@ Route::middleware('auth')
                 Route::get('', 'show')->name('show');
                 Route::get('{id}/edit', 'edit')->name('edit')->where(['id' => '[0-9]+']);
                 Route::put('', 'update')->name('update');
+                Route::get('{id}/followers', 'followers')->name('followers')->where('id', '[0-9]+');
+                Route::get('{id}/following', 'following')->name('following')->where('id', '[0-9]+');
             });
+
+        Route::controller(GroupController::class)
+            ->prefix('groups')
+            ->name('groups.')
+            ->group(function () {
+                Route::get('', 'index')->name('index');
+                Route::get('create', 'create')->name('create');
+                Route::post('', 'store')->name('store');
+                Route::get('{id}', 'show')->name('show')->where('id', '[0-9]+');
+                Route::post('{id}/invite', 'invite')->name('invite')->where('id', '[0-9]+');
+                Route::delete('{id}', 'destroy')->name('destroy')->where('id', '[0-9]+');
+                Route::delete('{groupId}/kick/{userId}', 'kick')->name('kick');
+            });
+
+        Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+        Route::get('/notifications/unread-count', [NotificationController::class, 'unreadCount'])->name('notifications.unread');
 
         Route::post('/like/{postId}', [LikeController::class, 'toggle'])->name('post.like');
         Route::post('/follow/{userId}', [FollowController::class, 'toggle'])->name('follow');
 
         Route::controller(UserController::class)
-            ->prefix('users')
+            ->prefix('search')
             ->name('users.')
             ->group(function () {
                 Route::get('', 'index')->name('index');

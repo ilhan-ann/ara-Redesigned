@@ -21,9 +21,8 @@ class ProfileController extends Controller
         $myProfile = Profile::where('user_id', $user->id)->first();
 
         $myPosts = Post::where('user_id', $user->id)
-        ->withCount('likes')
-        ->get();
-
+            ->withCount('likes')
+            ->get();
 
         return view('client.profile.show')->with([
             'user' => $user,
@@ -61,6 +60,9 @@ class ProfileController extends Controller
         $user->name = $request->name;
         $user->surname = $request->surname;
         $user->username = $request->username;
+        if (isset($avatar)) {
+            $user->avatar = $avatar;
+        }
         $user->save();
 
         $profile = Profile::where('user_id', Auth::id())->firstOrFail();
@@ -72,4 +74,22 @@ class ProfileController extends Controller
             'success' => trans('app.profileUpdated')
         ]);
     }
+
+   public function followers($id)
+{
+    $user = User::findOrFail($id);
+
+    $followers = $user->followers()->with('profile')->get();
+
+    return view('client.profile.followers', compact('user', 'followers'));
+}
+
+public function following($id)
+{
+    $user = User::findOrFail($id);
+
+    $following = $user->following()->with('profile')->get();
+
+    return view('client.profile.following', compact('user', 'following'));
+}
 }

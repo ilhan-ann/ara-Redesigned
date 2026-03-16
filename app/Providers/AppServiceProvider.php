@@ -24,25 +24,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //Eger sidebar-da user profile gorunmeli bolsa
-
-        // View::composer('client.partials.sidebar', function ($view) {
-        //     $user = User::where('id', Auth::user()->id)
-        //         ->withCount('posts', 'followers', 'following')
-        //         ->first();
-        //     $view->with('user', $user);
-        // });
-        View::composer('client.partials.nav', function ($view) {
-            $profile = Profile::where('user_id', Auth::id())
-                ->select('avatar')
-                ->first();
-            $view->with('profile', $profile);
-        });
-        View::composer('client.partials.post-card', function ($view) {
-            $profile = Profile::where('user_id', Auth::id())
-                ->select('avatar')
-                ->first();
-            $view->with('profile', $profile);
+        View::composer('*', function ($view) {
+            if (Auth::check()) {
+                $profile = Profile::firstOrCreate(
+                    ['user_id' => Auth::id()],
+                    ['bio' => null, 'avatar' => null]
+                );
+                $view->with('profile', $profile);
+            }
         });
     }
 }

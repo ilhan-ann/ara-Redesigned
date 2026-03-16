@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Client;
 
 use App\Models\Like;
+use App\Models\Post;
+use App\Helpers\NotificationHelper;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 
@@ -23,6 +25,10 @@ class LikeController extends Controller
                 'user_id' => $user->id,
                 'post_id' => $postId
             ]);
+
+            $post = Post::find($postId);
+            NotificationHelper::send($post->user_id, $user->id, 'like', $post);
+
             $liked = true;
         }
 

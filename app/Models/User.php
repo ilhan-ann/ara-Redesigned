@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use App\Models\Follow;
 
 class User extends Authenticatable
 {
@@ -38,9 +39,9 @@ class User extends Authenticatable
     // $user->profile->bio
 
     public function profile(): HasOne
-    {
-        return $this->hasOne(Post::class);
-    }
+{
+    return $this->hasOne(Profile::class);
+}
 
     public function posts(): HasMany
     {
@@ -57,20 +58,22 @@ class User extends Authenticatable
         return $this->hasMany(Like::class);
     }
 
-    public function followers(): HasMany
-    {
-        return $this->hasMany(Follow::class, 'follower_id');
-    }
+    public function followers(): BelongsToMany
+{
+    return $this->belongsToMany(User::class, 'follows', 'following_id', 'follower_id');
+}
 
-    public function following(): HasMany
-    {
-        return $this->hasMany(Follow::class, 'following_id');
-    }
+public function following(): BelongsToMany
+{
+    return $this->belongsToMany(User::class, 'follows', 'follower_id', 'following_id');
+}
 
     public function isFollow($user)
-    {
-        return $this->following()->where('follower_id', $user->id)->exists();
-    }
+{
+    return Follow::where('following_id', $user->id)
+        ->where('follower_id', $this->id)
+        ->exists();
+}
 
     public function getFullName(): string
     {

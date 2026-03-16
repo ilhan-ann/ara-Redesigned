@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\Client;
 
 use App\Models\Post;
-use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Models\Comment;
+use App\Models\Advertisement;
+use App\Models\Group;
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
@@ -14,18 +16,24 @@ class PostController extends Controller
 {
     public function index()
     {
-        $posts = Post::withCount('likes', 'comments')
+        $posts = Post::with('user')
+        ->whereNull('group_id')
+            ->withCount('likes', 'comments')
             ->orderBy('created_at', 'desc')
             ->paginate(10);
 
+        $ads = Advertisement::where('is_active', true)->get();
+
         return view('client.posts.index')->with([
             'posts' => $posts,
+            'ads'   => $ads,
         ]);
     }
 
     public function show($id)
     {
         $post = Post::where('id', $id)
+            ->with('user')
             ->withCount('likes', 'comments')
             ->firstOrFail();
 
@@ -35,41 +43,51 @@ class PostController extends Controller
             ->get();
 
         return view('client.posts.show')->with([
-            'post' => $post,
+            'post'     => $post,
             'comments' => $comments,
         ]);
     }
 
     public function create()
     {
-        return view('client.posts.create');
+        $groupId = request('group_id');
+        $group   = null;
+
+        if ($groupId) {
+            $group = Group::findOrFail($groupId);
+            if ($group->owner_id !== Auth::id()) {
+                abort(403);
+            }
+        }
+
+        return view('client.posts.create', compact('group'));
     }
 
     public function store(Request $request)
     {
         $request->validate([
-            'text' => ['required', 'string'],
-            'image' => ['nullable', 'mimes:jpg,png,jpeg', 'max:2048'],
+            'text'     => ['required', 'string'],
+            'image'    => ['nullable', 'mimes:jpg,png,jpeg', 'max:2048'],
+            'group_id' => ['nullable', 'exists:groups,id'],
         ]);
 
         if ($request->hasFile('image')) {
             $imagePath = $request->file('image')->store('images/post-images', 'public');
         }
 
-        $user = Auth::user()->id;
-
         Post::create([
-            'user_id' => $user,
-            'content' => $request->text,
+            'user_id'    => Auth::id(),
+            'content'    => $request->text,
             'image_path' => isset($imagePath) ? $imagePath : null,
             'view_count' => 0,
+            'group_id'   => $request->group_id ?? null,
         ]);
 
-        // $post = new Post();
-        // $post->user_id = $user;
-        // $post->content = $request->text;
-        // $post->image_path = $imagePath ? $imagePath : null;
-        // $post->save();
+        if ($request->group_id) {
+            return redirect()->route('groups.show', $request->group_id)->with([
+                'success' => trans('app.postCreated')
+            ]);
+        }
 
         return to_route('posts.index')->with([
             'success' => trans('app.postCreated')

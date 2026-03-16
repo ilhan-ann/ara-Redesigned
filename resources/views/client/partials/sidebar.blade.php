@@ -14,8 +14,14 @@
 
     <a href="{{ route('users.index') }}"
        class="menu-item {{ request()->routeIs('users.index') ? 'active' : '' }}">
+        <i class="bi bi-search"></i>
+        <span>{{ __('app.search') ?? 'Search' }}</span>
+    </a>
+
+    <a href="{{ route('groups.index') }}"
+       class="menu-item {{ request()->routeIs('groups.*') ? 'active' : '' }}">
         <i class="bi bi-people"></i>
-        <span>{{ __('app.users') }}</span>
+        <span>{{ __('app.groups') ?? 'Groups' }}</span>
     </a>
 
     <a href="{{ route('settings') }}"

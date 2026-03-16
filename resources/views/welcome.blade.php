@@ -286,7 +286,6 @@
         const oz         = document.getElementById('oz');
         const divider    = document.getElementById('logoDivider');
         function getOzOffset() {
-            // oz + divider ширина
             return (oz.offsetWidth + divider.offsetWidth) / 2;
         }
 

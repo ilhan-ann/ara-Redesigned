@@ -3,9 +3,9 @@
 @section('content')
 
 <div class="d-flex align-items-center gap-3 mb-4">
-    <a href="{{ route('posts.index') }}" class="back-btn">
-        <i class="bi bi-arrow-left"></i>
-    </a>
+    <button onclick="history.back()" class="back-btn">
+    <i class="bi bi-arrow-left"></i>
+</button>
     <h2 class="mb-0 fw-bold" style="font-size:1.4rem; color: var(--text-dark);">
         {{ __('app.editPost') }}
     </h2>

@@ -8,30 +8,28 @@ use App\Http\Controllers\Controller;
 
 class UserController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $users = User::withCount('posts')
+            ->when($request->search, fn($q) =>
+                $q->where('username', 'like', "%{$request->search}%")
+                  ->orWhere('name', 'like', "%{$request->search}%")
+                  ->orWhere('surname', 'like', "%{$request->search}%")
+            )
             ->paginate(15)
             ->withQueryString();
 
-        return view('admin.users.index')->with([
-            'users' => $users
-        ]);
+        return view('admin.users.index', compact('users'));
     }
 
     public function block($userId)
     {
         $user = User::where('id', $userId)->first();
-
-        if ($user->is_blocked) {
-            $user->is_blocked = 0; //false
-        } else {
-            $user->is_blocked = 1; //true
-        }
+        $user->is_blocked = $user->is_blocked ? 0 : 1;
         $user->save();
 
         return redirect()->back()->with([
-            'success' =>  $user->is_blocked ? 'User blocked successfully' : 'User unblocked successfully',
+            'success' => $user->is_blocked ? 'User blocked successfully' : 'User unblocked successfully',
         ]);
     }
 }

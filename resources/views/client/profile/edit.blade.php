@@ -3,9 +3,9 @@
 @section('content')
 
 <div class="d-flex align-items-center gap-3 mb-4">
-    <a href="{{ route('profile.show') }}" class="back-btn">
-        <i class="bi bi-arrow-left"></i>
-    </a>
+    <button onclick="history.back()" class="back-btn">
+    <i class="bi bi-arrow-left"></i>
+</button>
     <h1 class="page-title mb-0">{{ __('app.editProfile') }}</h1>
 </div>
 
@@ -28,7 +28,6 @@
             <label class="field-label" for="username">{{ __('app.username') }}</label>
             <input class="field-input" type="text" name="username" id="username" value="{{ $user->username }}">
         </div>
-
         <div class="field-group">
             <label class="field-label">{{ __('app.avatar') }}</label>
             <div class="image-upload-area" id="uploadArea" onclick="document.getElementById('image').click()">

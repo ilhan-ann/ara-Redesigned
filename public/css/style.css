@@ -37,6 +37,8 @@ body {
     transition: background-color .15s, color .15s;
 }
 
+a { text-decoration: none; }
+
 .btn-custom {
     display: inline-flex;
     align-items: center;

@@ -1,12 +1,17 @@
 <div class="post-card">
     <div class="post-header">
         <div class="post-user">
-            <img src="{{ asset($post->user->avatar ? 'storage/' . $post->user->avatar : 'img/avatar.jpg') }}" alt="User">
-            <div class="post-user-info">
-                <h6>{{ $post->user->username }}</h6>
-                <small>{{ $post->created_at->diffForHumans() }}</small>
-            </div>
-        </div>
+    <a href="{{ route('users.show', $post->user->id) }}">
+        <img src="{{ asset($post->user->avatar ? 'storage/' . $post->user->avatar : 'img/avatar.jpg') }}"
+             alt="Profile" class="nav-dd-avatar">
+    </a>
+    <div class="post-user-info">
+        <a href="{{ route('users.show', $post->user->id) }}" class="text-decoration-none" style="color: inherit;">
+            <h6>{{ $post->user->username }}</h6>
+        </a>
+        <small>{{ $post->created_at->diffForHumans() }}</small>
+    </div>
+</div>
 
         @if ($post->user->id == auth()->id())
             <div class="d-flex gap-2">
@@ -26,8 +31,9 @@
     <a href="{{ route('posts.show', $post->id) }}" class="text-decoration-none">
 
         @if ($post->image_path)
-            <img src="{{ asset('storage/' . $post->image_path) }}" alt="Post" class="post-image">
-        @endif
+    <img src="{{ asset('storage/' . $post->image_path) }}" alt="Post" class="post-image"
+         onclick="event.preventDefault(); event.stopPropagation(); openLightbox(this.src)">
+@endif
 
         @if ($post->created_at != $post->updated_at)
             <div class="post-edited">
@@ -58,10 +64,22 @@
             <i class="bi bi-bookmark"></i>
         </button>
     </div>
-
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="document.getElementById('lightbox').classList.remove('active')">
+        <i class="bi bi-x-lg"></i>
+    </button>
+    <img src="" alt="" class="lightbox-img" id="lightbox-img">
+</div>
 </div>
 
 <style>
+    .post-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 0.75rem;
+}
     .post-action-icon {
         display: inline-flex;
         align-items: center;
@@ -97,4 +115,66 @@
     .post-content {
         color: var(--text-dark);
     }
+    .post-image { cursor: zoom-in; }
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(6px);
+    animation: fadeIn 0.2s ease;
+}
+.lightbox.active { display: flex; }
+.lightbox-img {
+    max-width: 92vw;
+    max-height: 88vh;
+    border-radius: 12px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+    animation: zoomIn 0.25s ease;
+}
+.lightbox-close {
+    position: fixed;
+    top: 1.2rem;
+    right: 1.2rem;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+    transition: background 0.2s;
+}
+.lightbox-close:hover { background: rgba(255,255,255,0.3); }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+@keyframes zoomIn { from { transform:scale(0.9); opacity:0; } to { transform:scale(1); opacity:1; } }
 </style>
+
+<script>
+function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+function closeLightbox(e) {
+    if (e.target === document.getElementById('lightbox')) {
+        document.getElementById('lightbox').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+}
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+        document.getElementById('lightbox').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+});
+</script>

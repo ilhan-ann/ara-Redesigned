@@ -2,9 +2,9 @@
 
 @section('content')
 <div class="d-flex align-items-center gap-3 mb-4">
-    <a href="{{ route('posts.index') }}" class="back-btn">
-        <i class="bi bi-arrow-left"></i>
-    </a>
+    <button onclick="history.back()" class="back-btn">
+    <i class="bi bi-arrow-left"></i>
+</button>
     <h1 class="page-title mb-0">{{ __('app.profile') ?? 'Profile' }}</h1>
 </div>
 <div class="auth-card mb-4 p-0">
@@ -30,14 +30,14 @@
                 <div class="stat-number">{{ $user->posts_count }}</div>
                 <div class="stat-label">{{ __('app.posts') }}</div>
             </div>
-            <div class="stat-item">
+            <a href="{{ route('profile.followers', $user->id) }}" class="stat-item">
                 <div class="stat-number">{{ $user->followers_count }}</div>
                 <div class="stat-label">{{ __('app.followers') }}</div>
-            </div>
-            <div class="stat-item">
+</a>
+            <a href="{{ route('profile.following', $user->id) }}" class="stat-item">
                 <div class="stat-number">{{ $user->following_count }}</div>
                 <div class="stat-label">{{ __('app.followings') }}</div>
-            </div>
+</a>
         </div>
     </div>
 </div>

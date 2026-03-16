@@ -6,13 +6,13 @@ use App\Models\Like;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Follow;
+use App\Helpers\NotificationHelper;
 use Illuminate\Support\Facades\Auth;
 
 class FollowController extends Controller
 {
     public function toggle($userId)
     {
-
         $followed = false;
         $me = Auth::user()->id;
 
@@ -22,17 +22,18 @@ class FollowController extends Controller
             ]);
         }
 
-        $isFollow = Follow::where('following_id', $me)
-            ->where('follower_id', $userId)
+        $isFollow = Follow::where('following_id', $userId)
+            ->where('follower_id', $me)
             ->first();
 
         if ($isFollow) {
             $isFollow->delete();
         } else {
             Follow::create([
-                'following_id' => $me,
-                'follower_id' => $userId,
+                'following_id' => $userId,
+                'follower_id' => $me,
             ]);
+            NotificationHelper::send($userId, $me, 'follow');
             $followed = true;
         }
 

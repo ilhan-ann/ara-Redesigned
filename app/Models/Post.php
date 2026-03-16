@@ -16,7 +16,8 @@ class Post extends Model
         'content',
         'image_path',
         'video_path',
-        'view_count'
+        'view_count',
+         'group_id'
     ];
 
     public function user(): BelongsTo
@@ -34,8 +35,14 @@ class Post extends Model
         return $this->hasMany(Like::class);
     }
 
-    public function LikedBy(User $user)
-    {
-        return $this->likes()->where('user_id', $user->id)->exists();
-    }
+    public function LikedBy(?User $user)
+{
+    if (!$user) return false;
+    return $this->likes()->where('user_id', $user->id)->exists();
+}
+
+    public function group(): BelongsTo
+{
+    return $this->belongsTo(Group::class);
+}
 }

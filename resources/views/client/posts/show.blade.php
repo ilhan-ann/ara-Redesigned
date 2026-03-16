@@ -3,9 +3,9 @@
 @section('content')
 
 <div class="d-flex align-items-center gap-3 mb-4">
-    <a href="{{ route('posts.index') }}" class="back-btn">
-        <i class="bi bi-arrow-left"></i>
-    </a>
+    <button onclick="history.back()" class="back-btn">
+    <i class="bi bi-arrow-left"></i>
+</button>
     <h1 class="page-title mb-0">{{ __('app.post') ?? 'Post' }}</h1>
 </div>
 
@@ -18,7 +18,7 @@
             <label class="field-label">{{ __('app.comment') ?? 'Comment' }}</label>
             <div class="d-flex gap-2 align-items-center">
                 <input type="text" name="text" class="field-input" placeholder="{{ __('app.writeComment') ?? 'Write a comment...' }}" required>
-                <button type="submit" class="btn-landing-primary flex-shrink-0">
+                <button type="submit" class="btn-landing-primary shrink-0">
                     <i class="bi bi-send"></i>
                     <span class="btn-send-text">{{ __('app.send') ?? 'Send' }}</span>
                 </button>
@@ -224,8 +224,6 @@
         background: #ef4444;
         color: #fff;
     }
-
-    /* Мобильная адаптация */
     @media (max-width: 576px) {
         .btn-send-text {
             display: none;
